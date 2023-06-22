@@ -5,12 +5,12 @@
   "main": "script.js",
   "scripts": {
     "server": "live-server --port=8090",
-    "start": "npm-run-all --parallel server",
+    "start": "node init && npm-run-all --parallel server",
     "concat": "concat -o css/style.concat.css css/style.css css/base.css css/slider.css css/queries.css",
     "prefix": "postcss --use autoprefixer -b 'last 10 versions' css/style.concat.css -o css/style.prefix.css",
     "compress": "node-sass css/style.prefix.css css/style.min.css --output-style compressed",
     "minify:js": "uglifyjs ./js/script.js -c -m -o ./js/script.min.js",
-    "build": "npm-run-all concat prefix compress minify:js"
+    "build": "node init && npm-run-all concat prefix compress minify:js"
   },
   "author": "Joel Nambala",
   "license": "ISC",
